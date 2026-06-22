@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Sayangku</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- REQUIRED IMAGE / AUDIO FILES ----------
+       Put these files in the SAME folder as this index.html:
+       song.mp3, bg.jpg, light1.png, light2.png, banner.jpg,
+       cake.png, flame.png,
+       balloon1.png, balloon2.png, balloon3.png, balloon4.png,
+       envelope-closed.png, envelope-open.png
+       Then just open index.html on your phone.
+       --------------------------------------------------- */
+
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Poppins', sans-serif; touch-action: manipulation; }
+
+    .screen { height: 100vh; height: 100dvh; }
+
+    .fade { transition: opacity 0.8s ease-in-out; }
+
+    /* Flame flicker */
+    .flame {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      animation: flicker 0.18s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); filter: drop-shadow(0 0 6px orange); }
+      to   { transform: translateX(-50%) scale(1.12); filter: drop-shadow(0 0 14px #ffae00); }
+    }
+
+    /* Balloons rising from bottom */
+    .balloon {
+      position: absolute;
+      width: 18vw;
+      max-width: 90px;
+      animation: floatUp 5s ease-in forwards;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-130vh) rotate(8deg); opacity: 0; }
+    }
+
+    .letter-font { font-family: 'Great Vibes', cursive; }
+
+    /* Scrollbar for the letter */
+    #letter-text::-webkit-scrollbar { width: 4px; }
+    #letter-text::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-black text-white overflow-hidden screen w-full relative">
+
+  <!-- Background music -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- 1. Background image (hidden at first) -->
+  <img id="bg" src="bg.png" alt="background"
+       class="absolute inset-0 w-full h-full object-cover opacity-0 fade z-0" />
+
+  <!-- 2. Fairy lights (glow handled by JS) -->
+  <img id="light1" src="light1.png" alt="fairy lights"
+       class="absolute top-6 left-0 w-[55%] opacity-0 fade z-10" />
+  <img id="light2" src="light2.png" alt="fairy lights"
+       class="absolute top-6 right-0 w-[55%] opacity-0 fade z-10" />
+
+  <!-- 3. Birthday banner fixed at top -->
+  <img id="banner" src="banner.png" alt="birthday banner"
+       class="fixed top-0 left-0 w-full max-h-32 object-contain opacity-0 fade z-20 pointer-events-none" />
+
+  <!-- 4. Cake with candle flame -->
+  <div id="cake-wrap" class="absolute left-1/2 -translate-x-1/2 bottom-28 w-64 opacity-0 fade z-30">
+    <img id="cake" src="cake.png" alt="cake" class="w-full" />
+    <!-- Flame sits above the cake; position tweak if needed -->
+    <img id="flame" src="flame.png" alt="candle flame"
+         class="absolute -top-[12%] left-1/2 w-14 flame" />
+  </div>
+
+  <!-- 5. Balloons container -->
+  <div id="balloons" class="absolute inset-0 z-[25] overflow-hidden pointer-events-none"></div>
+
+  <!-- 6. Envelope scene -->
+  <div id="envelope-wrap"
+       class="absolute inset-0 flex items-center justify-center z-40 opacity-0 fade pointer-events-none">
+    <!-- Closed envelope -->
+    <img id="envelope-closed" src="envelope-closed.png" alt="closed envelope"
+         class="w-56 fade" />
+    <!-- Opened envelope -->
+    <img id="envelope-open" src="envelope-open.png" alt="opened envelope"
+         class="w-72 absolute opacity-0 fade" />
+    <!-- Letter text -->
+    <div id="letter-text"
+         class="absolute w-[82vw] max-w-sm max-h-[68vh] overflow-y-auto bg-white/95 text-gray-900 p-5 rounded-xl shadow-2xl opacity-0 fade text-center">
+      <p class="letter-font text-2xl leading-relaxed whitespace-pre-line">
+HAPPY BIRTHDAY SAYANGKU FOR YOUR 22ND BIRTHDAY ❤️
+
+I wish you a wonderful life ahead. Semoga sayang sentiasa dipermudahkan segala urusan, diberikan kesihatan yang baik, sentiasa bahagia, dan dikurniakan rezeki yang melimpah ruah. I hope this new age brings you more happiness, success and many beautiful memories in your life.
+
+Since this is our first time celebrating your birthday together, I really hope I can make your special day today meaningful and create a memory that you will always remember. Walaupun mungkin tak sempurna, I hope every little thing I do can make you smile and show how much you mean to me.
+
+I want you to know that I really appreciate everything about you. I appreciate your effort, your kindness, your patience, and every little thing you do. Thank you for being part of my life and for giving me so many happy moments. Having you by my side is something that I truly value and I’m grateful for.
+
+I promise I will always support you in everything you do. I will always be here to encourage you, listen to you and stand by you through your ups and downs. I hope I can continue to be someone who makes you happy and someone you can rely on.
+
+I hope our relationship will continue to grow stronger and we can create many more memories together in the future. No matter what happens, I will always appreciate you, care for you and love you.
+
+Enjoy your special day sayang. You deserve all the happiness in the world.
+
+I love you so much sayang ❤️
+
+To your sincerely,
+Your future husband ❤️
+      </p>
+      <button id="close-letter"
+              class="mt-5 px-5 py-2 bg-pink-500 text-white rounded-full font-semibold shadow active:scale-95 transition-transform">
+        Close letter
+      </button>
+    </div>
+  </div>
+
+  <!-- Start overlay: turn the light on -->
+  <div id="start-overlay" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black fade">
+    <p class="mb-6 text-gray-300 text-center px-6 text-sm">A little surprise awaits you...</p>
+    <button id="turn-on-btn"
+            class="px-8 py-4 bg-yellow-400 text-black font-bold rounded-full text-lg shadow-[0_0_20px_rgba(250,204,21,0.6)] active:scale-95 transition-transform">
+      Turn on the light
+    </button>
+  </div>
+
+  <!-- Main action button (light / blow candle) -->
+  <button id="action-btn"
+          class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-7 py-3 bg-pink-500 text-white font-semibold rounded-full shadow-lg opacity-0 pointer-events-none fade active:scale-95 transition-transform">
+    Light the candle
+  </button>
+
+  <script>
+    // --- Asset file names (change if your files are named differently) ---
+    const assets = {
+      music: 'song.mp3',
+      bg: 'bg.png',
+      light1: 'light1.png',
+      light2: 'light2.png',
+      banner: 'banner.png',
+      cake: 'cake.png',
+      flame: 'flame.png',
+      balloons: ['balloon1.png', 'balloon2.png', 'balloon3.png', 'balloon4.png'],
+      envelopeClosed: 'envelope-closed.png',
+      envelopeOpen: 'envelope-open.png'
+    };
+
+    const $ = id => document.getElementById(id);
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    const music = $('bg-music');
+    music.src = assets.music;
+
+    // Try to play music automatically; browsers often block this until the first tap.
+    function playMusic() {
+      music.volume = 0.7;
+      music.play().catch(() => {});
+    }
+    playMusic();
+
+    // DOM refs
+    const startOverlay = $('start-overlay');
+    const startBtn = $('turn-on-btn');
+    const actionBtn = $('action-btn');
+    const bg = $('bg');
+    const light1 = $('light1');
+    const light2 = $('light2');
+    const banner = $('banner');
+    const cakeWrap = $('cake-wrap');
+    const flame = $('flame');
+    const balloonsContainer = $('balloons');
+    const envelopeWrap = $('envelope-wrap');
+    const envClosed = $('envelope-closed');
+    const envOpen = $('envelope-open');
+    const letterText = $('letter-text');
+    const closeLetter = $('close-letter');
+
+    // Helpers
+    function show(el) {
+      el.classList.remove('opacity-0', 'pointer-events-none');
+    }
+    function hide(el) {
+      el.classList.add('opacity-0');
+    }
+    function setAction(text, handler) {
+      actionBtn.textContent = text;
+      actionBtn.onclick = handler;
+      actionBtn.classList.remove('opacity-0', 'pointer-events-none');
+    }
+    function hideAction() {
+      actionBtn.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // JS-driven fairy-light glow
+    function startFairyGlow() {
+      [light1, light2].forEach(light => {
+        setInterval(() => {
+          const glow = 6 + Math.random() * 18;             // glow radius 6px - 24px
+          const brightness = 1 + Math.random() * 0.4;      // 1.0 - 1.4
+          light.style.filter = `brightness(${brightness}) drop-shadow(0 0 ${glow}px rgba(255, 230, 120, 0.9))`;
+        }, 250);
+      });
+    }
+
+    // Launch 4 different balloons from the bottom
+    function launchBalloons() {
+      assets.balloons.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'balloon';
+        img.className = 'balloon';
+        img.style.left = (8 + i * 20 + Math.random() * 8) + '%';
+        img.style.bottom = '-22vh';
+        img.style.animationDelay = (i * 0.35) + 's';
+        img.style.animationDuration = (4.5 + Math.random() * 2) + 's';
+        balloonsContainer.appendChild(img);
+        setTimeout(() => img.remove(), 8000);
+      });
+    }
+
+    // Step 1: Turn on the light
+    startBtn.addEventListener('click', async () => {
+      playMusic();
+      hide(startOverlay);
+      await wait(900);
+      startOverlay.style.display = 'none';
+
+      // Background lights up
+      show(bg);
+      await wait(900);
+
+      // Fairy lights appear + glow
+      show(light1);
+      show(light2);
+      startFairyGlow();
+      await wait(900);
+
+      // Banner drops in
+      show(banner);
+      await wait(900);
+
+      // Cake appears
+      show(cakeWrap);
+      await wait(600);
+
+      // Prompt: light the candle
+      setAction('Light the candle', () => {
+        show(flame);
+        setAction('Blow the candle', () => blowCandle());
+      });
+    });
+
+    // Step 2: Blow candle -> balloons -> envelope
+    async function blowCandle() {
+      hide(flame);
+      hideAction();
+      await wait(500);
+
+      // Balloons rise from bottom
+      launchBalloons();
+      await wait(1800);
+
+      // Cake disappears
+      hide(cakeWrap);
+      await wait(900);
+
+      // Closed envelope appears
+      show(envelopeWrap);
+      envelopeWrap.classList.remove('pointer-events-none');
+      await wait(2200);
+
+      // Transition closed -> opened
+      hide(envClosed);
+      await wait(700);
+      show(envOpen);
+      await wait(800);
+
+      // Letter text appears
+      show(letterText);
+    }
+
+    // Step 3: Close letter -> envelope disappears
+    closeLetter.addEventListener('click', async () => {
+      hide(letterText);
+      hide(envOpen);
+      await wait(900);
+      hide(envelopeWrap);
+      envelopeWrap.classList.add('pointer-events-none');
+    });
+  </script>
+</body>
+</html>
